@@ -1,0 +1,13 @@
+# Course details shared by every slide deck and the course website.
+#
+# Each deck in lectures/ and supplements/, and site/index.qmd, reads this file
+# through `metadata-files: [../course.yml]` in its front matter and shows the
+# values with shortcodes such as {{< meta author >}}. The syllabus, assignments,
+# final project and midterms get them from their render scripts, through
+# R_scripts/course_metadata.R. Change them here once, then re-render (see
+# "Adapting this course" in README.md).
+
+author: "Dr. Brian Maitner"
+course-code: "PCB 6455 / BSC 4933"
+course-title: "Biometry"
+institution: "University of South Florida"

@@ -1,7 +1,7 @@
 ---
 title: "Estimating complex functions"
-subtitle: "PCB 6455 / BSC 4933: Biometry &nbsp;&nbsp;|&nbsp;&nbsp; Lecture 16"
-author: "Dr. Brian Maitner"
+subtitle: "{{< meta course-code >}}: {{< meta course-title >}} &nbsp;&nbsp;|&nbsp;&nbsp; Lecture 16"
+metadata-files: [../course.yml]
 format:
   revealjs:
     theme: simple

@@ -11,6 +11,11 @@ if (!requireNamespace("rmarkdown", quietly = TRUE)) {
 }
 
 library(rmarkdown)
+source("R_scripts/course_metadata.R")
+
+# The course name for the subtitle comes from course.yml
+
+  course_args <- course_pandoc_args(subtitle = course_name())
 
   final_file <- "final/Final_Project.md"
 
@@ -25,6 +30,7 @@ library(rmarkdown)
     render(input = final_file,
            output_format = fmt,
            output_dir = "final",
+           output_options = list(pandoc_args = course_args),
            quiet = TRUE)
 
   }

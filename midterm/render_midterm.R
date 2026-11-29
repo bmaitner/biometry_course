@@ -13,6 +13,11 @@ if (!requireNamespace("rmarkdown", quietly = TRUE)) {
 }
 
 library(rmarkdown)
+source("R_scripts/course_metadata.R")
+
+# The course name for each subtitle comes from course.yml
+
+  course_args <- course_pandoc_args(subtitle = course_name())
 
 # Find every midterm source in this folder
 
@@ -38,6 +43,7 @@ library(rmarkdown)
       render(input = midterm,
              output_format = fmt,
              output_dir = "midterm",
+             output_options = list(pandoc_args = course_args),
              quiet = TRUE)
 
     }

@@ -11,6 +11,13 @@ if (!requireNamespace("rmarkdown", quietly = TRUE)) {
 }
 
 library(rmarkdown)
+source("R_scripts/course_metadata.R")
+
+# The title (the course name) and the author come from course.yml
+
+  course_info <- read_course_info()
+  course_args <- course_pandoc_args(title  = course_name(course_info),
+                                    author = course_info[["author"]])
 
 # Render to each format in turn. output_dir keeps the results next to the source.
 
@@ -19,6 +26,7 @@ library(rmarkdown)
     render(input = "syllabus/syllabus.md",
            output_format = fmt,
            output_dir = "syllabus",
+           output_options = list(pandoc_args = course_args),
            quiet = TRUE)
 
   }

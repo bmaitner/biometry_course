@@ -1,7 +1,6 @@
 ---
-title: "PCB 6455 / BSC 4933: Biometry"
+# title (the course name) and author: filled in from course.yml by render_syllabus.R
 subtitle: "Course Syllabus"
-author: "Dr. Brian Maitner"
 date: "Fall 2026"
 output:
   html_document:

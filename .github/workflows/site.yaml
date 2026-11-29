@@ -19,6 +19,7 @@ on:
       - "supplements/*.html"
       - "supplements/*.qmd"
       - "site/**"
+      - "course.yml"
       - ".github/workflows/site.yaml"
   workflow_dispatch:
 

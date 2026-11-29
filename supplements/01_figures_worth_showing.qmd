@@ -1,7 +1,7 @@
 ---
 title: "Figures worth showing"
-subtitle: "Supplement 1 &nbsp;&nbsp;|&nbsp;&nbsp; PCB 6455 / BSC 4933: Biometry"
-author: "Dr. Brian Maitner"
+subtitle: "Supplement 1 &nbsp;&nbsp;|&nbsp;&nbsp; {{< meta course-code >}}: {{< meta course-title >}}"
+metadata-files: [../course.yml]
 format:
   revealjs:
     output-file: 01_figures_worth_showing-slides.html

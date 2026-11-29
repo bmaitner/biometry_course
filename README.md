@@ -10,6 +10,36 @@ Several scripts load data over the network, some of them through `tinyurl.com` s
 
 Planned changes to the course are tracked in [course_notes.md](course_notes.md), and changes already made are listed in [CHANGELOG.md](CHANGELOG.md).
 
+## Adapting this course
+
+You're welcome to fork this repository and teach from it (see [Licensing and reuse](#licensing-and-reuse)). The most important things to change, in order:
+
+1. **[course.yml](course.yml): your name, the course code, the course title and your institution.** Every slide deck, the website's front page, and the titles of the syllabus, assignments, final project and midterms read these from this one file. After editing it, re-render everything, because the committed HTML and Word files are what students get (the site serves the committed decks rather than rebuilding them). From the repository root:
+
+   ```bash
+   for f in lectures/*.qmd; do quarto render "$f" --to revealjs; done
+   for f in supplements/*.qmd; do quarto render "$f" --to revealjs; quarto render "$f" --to html; done
+   for f in syllabus/render_syllabus.R assignments/render_assignments.R final/render_final.R midterm/render_midterm.R; do Rscript "$f"; done
+   ```
+
+2. **The syllabus, [syllabus/syllabus.md](syllabus/syllabus.md):** instructor and contact details, meeting times and room, the schedule and its dates, grading, and the university policies and branding (`syllabus/images/`). Its title and author come from `course.yml`, but the course name and instructor in its opening lines and table are written out. Render it with `syllabus/render_syllabus.R`.
+
+3. **Lecture 1's "Syllabus: basic stuff" slide** (`lectures/Lecture_01_course_introduction.qmd`): room, office, office hours and email are written out there.
+
+4. **Dates and logistics inside the decks:** the course evaluation reminders at the start of Lectures 27 to 29, the final presentation dates in Lectures 26 and 29, and the mentions of Canvas and USF email.
+
+5. **The website, [site/_quarto.yml](site/_quarto.yml):** `site-url`, `repo-url`, the site title and the GitHub links. To publish it, set Settings > Pages > Source to "GitHub Actions" in your fork.
+
+6. **Credit and citation:** the copyright line in [LICENSE](LICENSE), the Zenodo DOI badge above, and the maintainer in `biometrydata/DESCRIPTION`.
+
+Two things that keep working without changes, but that you may want to repoint:
+
+* **Data links.** The decks and scripts load data from this repository's GitHub URLs (`github.com/bmaitner/biometry_course/raw/...`), and three `tinyurl.com` short links point there too ([data/short_links.md](data/short_links.md)). They work as long as this repository is public. If you change the data, replace `bmaitner/biometry_course` with your fork's path; the short links can only be changed by making your own.
+
+* **This offering's history.** [course_notes.md](course_notes.md) and [CHANGELOG.md](CHANGELOG.md) record how this course was taught and changed. Keep them as a record or clear them for your own.
+
+Quiz and exam answer keys are not in the repository (`*_key.md` is gitignored), so you'll need to write your own.
+
 ## Useful Links
 
 R for Data Science

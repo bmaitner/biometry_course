@@ -1,8 +1,8 @@
 ---
-title: "Biometry"
+title: "{{< meta course-title >}}"
 site-title: "Course introduction"
-subtitle: "PCB 6455 / BSC 4933: Biometry &nbsp;&nbsp;|&nbsp;&nbsp; Lecture 1"
-author: "Dr. Brian Maitner"
+subtitle: "{{< meta course-code >}}: {{< meta course-title >}} &nbsp;&nbsp;|&nbsp;&nbsp; Lecture 1"
+metadata-files: [../course.yml]
 format:
   revealjs:
     theme: simple
@@ -81,7 +81,7 @@ travel spots, pets, or hidden talents!]{.card-text}
 Class Meeting Days: T, Th\
 Class Meeting Time: 2:00 to 3:50 pm\
 Class Meeting Location: DAV 265\
-Instructor: Dr. Brian Maitner\
+Instructor: {{< meta author >}}\
 Office Location: DAV 226 (but I'm usually in URL 106, because it's warmer)\
 Office Hours: TBD - ?\
 Email: <bmaitner@usf.edu>

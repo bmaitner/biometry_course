@@ -1,6 +1,7 @@
 ---
-title: "Biometry"
-subtitle: "PCB 6455 / BSC 4933"
+title: "{{< meta course-title >}}"
+subtitle: "{{< meta course-code >}}"
+metadata-files: [../course.yml]
 execute:
   echo: false
   warning: false
@@ -14,8 +15,8 @@ lectures <- lecture_info()
 supplements <- supplement_info()
 ```
 
-Slides and supporting material for Biometry at the University of South Florida,
-taught by Dr. Brian Maitner. The course follows Ben Bolker's *Ecological Models
+Slides and supporting material for {{< meta course-title >}} at the {{< meta institution >}},
+taught by {{< meta author >}}. The course follows Ben Bolker's *Ecological Models
 and Data in R* (Princeton University Press, 2008).
 
 Every deck opens in the browser and works offline once loaded. Use the arrow

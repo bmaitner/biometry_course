@@ -8,6 +8,12 @@ the next offering are in `course_notes.md`.
 
 ### November 2026
 
+- **2026-11-29.** The instructor's name, course code, course title and
+  institution now live in one file, `course.yml`, which every deck and the
+  website's front page read. The render scripts for the syllabus, assignments,
+  final project and midterms fill in their titles from it too
+  (`R_scripts/course_metadata.R`). The README gained an "Adapting this course" section
+  listing what to change in a fork.
 - **2026-11-24.** The course website went up at
   <https://bmaitner.github.io/biometry_course/>, linked from the README. It is
   a small Quarto site in `site/`, deployed by `.github/workflows/site.yaml`: a

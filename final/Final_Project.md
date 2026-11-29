@@ -1,6 +1,6 @@
 ---
 title: "Final Project"
-subtitle: "PCB 6455 / BSC 4933: Biometry"
+# subtitle: the course name, filled in from course.yml by the render script
 output:
   html_document:
     toc: true

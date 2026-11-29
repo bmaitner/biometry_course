@@ -1,7 +1,7 @@
 ---
 title: "General linear models: worked solutions"
-subtitle: "PCB 6455 / BSC 4933: Biometry &nbsp;&nbsp;|&nbsp;&nbsp; Lecture 23"
-author: "Dr. Brian Maitner"
+subtitle: "{{< meta course-code >}}: {{< meta course-title >}} &nbsp;&nbsp;|&nbsp;&nbsp; Lecture 23"
+metadata-files: [../course.yml]
 format:
   revealjs:
     theme: simple

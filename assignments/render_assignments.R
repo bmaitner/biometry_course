@@ -12,6 +12,11 @@ if (!requireNamespace("rmarkdown", quietly = TRUE)) {
 }
 
 library(rmarkdown)
+source("R_scripts/course_metadata.R")
+
+# The course name for each subtitle comes from course.yml
+
+  course_args <- course_pandoc_args(subtitle = course_name())
 
 # Find every assignment source. Assignment 3 lives in its own subfolder
 # because it ships with a starter script, so search recursively.
@@ -34,6 +39,7 @@ library(rmarkdown)
       render(input         = assignment,
              output_format = format,
              output_dir    = dirname(assignment),
+             output_options = list(pandoc_args = course_args),
              quiet         = TRUE)
 
     }
