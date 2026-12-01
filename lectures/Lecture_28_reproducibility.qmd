@@ -56,10 +56,13 @@ Roughly half and half: the five D's, then R Markdown with the rest of class to
 practice. The practice is directly useful: the final project code can be
 submitted as an .Rmd.
 
-Five short activities are spread through the deck (about 20 minutes in all):
-running old code, the AVONET README, documenting a function, the five D's
-audit, and predict-then-knit. If time runs short, the README and roxygen ones
-can be shortened to a question asked aloud; keep the audit.
+Ten short activities are spread through the deck (about 40 minutes in all):
+running old code, ranking three papers, renaming files, the AVONET README,
+documenting a function, checking package versions, where data should live, the
+five D's audit, predict-then-knit, and inline numbers. Without the extras, the
+practice block started around 3:15; with them, expect about 3:35. If time runs
+short, ranking the papers, renaming files and the README can each become a
+question asked aloud; keep the audit and the inline numbers.
 :::
 
 ## Reminder: course evaluations {.smaller}
@@ -137,6 +140,37 @@ Two minutes. "Someone else" includes you in two years, on a new laptop, after
 R has updated twice. That person is the most common user of your old code.
 :::
 
+## Your turn: rank three papers {background-color="#f0f4f8" .smaller}
+
+Three papers, each sharing something different:
+
+::: {.small-table}
+| Paper | What it shares |
+|---|---|
+| **A** | Methods say "analyses were done in R." Data "available on request." |
+| **B** | Code and data on GitHub. The script starts with `setwd("C:/Users/kim/Desktop/thesis")`, and there's no record of package versions. |
+| **C** | Code and data archived on Zenodo with a DOI, relative paths, a README, and an renv lock file. |
+:::
+
+**Rank them from least to most reproducible. What's the one change that would
+help paper A most?**
+
+::: {.fragment}
+**Check:** A, then B, then C. A's best fix is sharing the code and data at all:
+B's problems you can work around yourself (change the path, guess the
+versions), but A's you can't.
+:::
+
+::: {.notes}
+Four minutes: a minute with a neighbor, then collect. This is "reproducibility
+is a spectrum" made concrete, and paper C is a preview of the five D's: every
+item in its row is one of today's sections.
+
+On "available on request": ask whether anyone has emailed an author for data.
+The usual experience is no reply, or a reply that the data are lost. Thursday's
+reading comes back to this.
+:::
+
 ## Elements of reproducibility: the five D's {.smaller}
 
 None of these is new. You've met each one already:
@@ -205,6 +239,51 @@ code: `lintr` tells you what's wrong, `styler` fixes it.
 
 ::: {.notes}
 One minute. A callback, not new material.
+:::
+
+## Your turn: rename these files {background-color="#f0f4f8" .smaller}
+
+From the reading: one analysis, nine files.
+
+:::: {.columns}
+::: {.column width="45%"}
+`alternative model.R`\
+`code for exploratory analysis.r`\
+`finalreport.qmd`\
+`FinalReport.qmd`\
+`fig 1.png`\
+`Figure_02.png`\
+`model_first_try.R`\
+`run-first.r`\
+`temp.txt`
+:::
+
+::: {.column width="55%"}
+**What's wrong with them? Rename them so a stranger knows what to run first.**
+
+::: {.fragment}
+**Check:** the book's version:
+
+`01-load-data.R`\
+`02-exploratory-analysis.R`\
+`03-model-approach-1.R`\
+`04-model-approach-2.R`\
+`fig-01.png`\
+`fig-02.png`\
+`report-2022-03-20.qmd`\
+`report-2022-04-02.qmd`\
+`report-draft-notes.txt`
+:::
+:::
+::::
+
+::: {.notes}
+Three minutes. What's wrong, from the reading: you can't tell which file runs
+first; spaces; finalreport and FinalReport differ only by case; and run-first
+and temp say nothing about what's inside.
+
+Worth pointing out: the book joins words with hyphens, and Lecture 26 used
+underscores. Either works. What matters is picking one and sticking to it.
 :::
 
 # Documentation
@@ -319,6 +398,57 @@ One minute. This is the same list as the sections of any R help page:
 Description, Arguments, Value, Examples.
 :::
 
+## Remember Michaelis-Menten? {.smaller}
+
+:::: {.columns}
+::: {.column width="45%"}
+$$f(x) = \frac{a\,x}{b + x}$$
+
+**Rises from zero,** steeply at first, then levels off.
+
+**$a$, the asymptote:** the largest value the curve approaches (dashed lines).
+
+**$b$, the half-saturation constant:** the $x$ at which the curve reaches
+$a / 2$ (dots).
+
+**Used for anything that saturates:** a predator's feeding rate as prey get
+denser (Lecture 2's Holling type II), enzyme kinetics, nutrient uptake.
+:::
+
+::: {.column width="55%"}
+```{r}
+#| echo: false
+#| fig-width: 5
+#| fig-height: 4.4
+mm <- function(x, a, b) {
+  a * x / (b + x)
+}
+mm_pars <- data.frame(a = c(4, 4, 2), b = c(2, 10, 2),
+                      col = c("#2a7ab0", "#d95f02", "#1b9e77"))
+par(mar = c(4.5, 4.5, 1, 1), cex = 1.2)
+plot(NA, xlim = c(0, 40), ylim = c(0, 4.3), xlab = "x", ylab = "f(x)",
+     las = 1)
+abline(h = unique(mm_pars$a), lty = 2, col = "grey60")
+for (i in seq_len(nrow(mm_pars))) {
+  curve(mm(x, mm_pars$a[i], mm_pars$b[i]), add = TRUE, lwd = 3,
+        col = mm_pars$col[i])
+  points(mm_pars$b[i], mm_pars$a[i] / 2, pch = 19, cex = 1.4,
+         col = mm_pars$col[i])
+}
+legend("bottomright", legend = paste0("a = ", mm_pars$a, ", b = ", mm_pars$b),
+       col = mm_pars$col, lwd = 3, bty = "n")
+```
+:::
+::::
+
+::: {.notes}
+One minute. A reminder before the exercise, not a reteach: they wrote this
+function in Lecture 9. Read the plot as two comparisons. Blue against orange:
+same a, so the same ceiling, but a bigger b means it takes more x to get
+halfway. Blue against green: same b, so the dots sit at the same x, but a
+smaller a means a lower ceiling.
+:::
+
 ## Your turn: document a function you wrote {background-color="#f0f4f8" .smaller}
 
 The Michaelis-Menten function from Lecture 9. Replace each comment in
@@ -342,9 +472,10 @@ michaelis_menten <- function(x, a, b){
 
 ::: {.notes}
 Five minutes. Everything except the documentation is handed over: they wrote
-this function in Lecture 9, so the only new thing is saying what it does. The
-hardest line is b: most will remember it's "where the curve bends" and need a
-nudge to say it exactly (the x at which y reaches half of a).
+this function in Lecture 9, and the previous slide reminded them what a and b
+do, so the only new thing is putting it in the documentation's own words and
+format. The lines the reminder doesn't give away are the types (@param) and
+what comes back (@return).
 :::
 
 ## One way to fill it in {.smaller}
@@ -430,6 +561,36 @@ One minute. Docker is the common one. Mention, don't teach: most of them will
 never need it, and renv covers the common cases.
 :::
 
+## Your turn: what are you running? {background-color="#f0f4f8" .smaller}
+
+::: {.type-it}
+```{r}
+#| eval: false
+R.version.string
+packageVersion("ggplot2")
+```
+:::
+
+**Compare with your neighbor. Same versions?**
+
+Then open `renv.lock` in the course repository and search for `"ggplot2"`.
+**Which version do these slides expect?**
+
+::: {.fragment}
+**Check:** probably not everyone matches: you each installed at different
+times. The lock file records the one version the slides were built with, and
+`renv::restore()` would install exactly that one.
+:::
+
+::: {.notes}
+Three minutes. At the time of writing, renv.lock lists R 4.4.1 and ggplot2
+4.0.3. Anyone on a 3.x ggplot2 has a version from before a major release, which
+is the kind of gap that breaks old code.
+
+sessionInfo() prints all of this at once, for every loaded package; it's the
+thing to paste at the bottom of a reprex or a help request.
+:::
+
 # Data
 
 ## Data {.smaller}
@@ -464,6 +625,38 @@ ideally downloads the data from the internet.
 ::: {.notes}
 Two minutes. Dryad is where some of the course datasets came from: the deer
 movement data in data/Deer_movement, for example.
+:::
+
+## Your turn: where should these data live? {background-color="#f0f4f8" .smaller}
+
+::: {.small-table}
+| | The data |
+|---|---|
+| **1** | a 50 KB spreadsheet of your own field counts |
+| **2** | 300 GB of camera-trap photos |
+| **3** | species occurrence records you downloaded from GBIF |
+| **4** | nest locations of an endangered species |
+:::
+
+**For each: where would you put it, so your code still runs in ten years?**
+
+::: {.fragment}
+**Check:** (1) in your GitHub repository, next to the code. (2) a data
+repository such as Dryad, OSF or Figshare: GitHub won't take files over
+100 MB. (3) don't re-post it: cite the DOI that GBIF gives every download. (4)
+share it with the coordinates blurred, or with access on request: open data
+shouldn't help poachers.
+:::
+
+::: {.notes}
+Four minutes, as a discussion. The last one is the one worth slowing down on,
+because "share everything" has limits. Thursday's lecture makes the ethical case
+for sharing; this is the other side of it. Many data publishers, including those
+contributing to GBIF, generalize the coordinates of sensitive species for this
+reason.
+
+For 2, some universities also run their own data repositories, and huge
+datasets sometimes need a conversation with the repository first.
 :::
 
 # Deposit
@@ -769,6 +962,43 @@ again: anything that only worked because of something already in your
 environment fails in a fresh session.
 :::
 
+## Your turn: numbers that update themselves {background-color="#f0f4f8" .smaller}
+
+Add this to your R Markdown file, then knit:
+
+::: {.type-it}
+````markdown
+`r ''````{r}
+avonet <- readRDS(url("https://tinyurl.com/avonetbirddata"))
+my_order <- subset(avonet, Order1 == "Strigiformes")
+```
+
+AVONET has `r knitr::inline_expr("nrow(my_order)")` species in this order,
+with a median mass of `r knitr::inline_expr("median(my_order$Mass)")` grams.
+````
+:::
+
+**Now change `"Strigiformes"` (owls) to `"Psittaciformes"` (parrots) and knit
+again. What happened to the sentence?**
+
+::: {.fragment}
+**Check:** both numbers changed by themselves, from 238 owls at 158.75 g to 404
+parrots at 116.45 g. A number typed in by hand would now be wrong.
+:::
+
+::: {.notes}
+Five minutes. Inline code: a single backtick, the letter r, then an R
+expression. It's the feature that makes a report reproducible rather than just
+tidy: when the data change, or a reviewer asks you to drop some species, every
+number in the text updates on the next knit.
+
+The short link is the same AVONET .rds that Lectures 7, 8, 11 and 12 load
+(data/short_links.md). If the download is slow on the classroom network,
+readRDS("data/Avonet/AVONET1_BirdLife.rds") works for anyone whose Rmd file is
+saved in the top folder of the course project. Knitting runs from the folder
+the Rmd file is in, not from wherever the console is.
+:::
+
 ## Markdown practice {.smaller}
 
 For the remainder of class, try making your own R Markdown (or Quarto) files:
@@ -778,6 +1008,9 @@ For the remainder of class, try making your own R Markdown (or Quarto) files:
 2. Populate it with content copied from a previous R script: **comments become
    text**, and **code is placed in code chunks**.
 3. Once you've got something that looks good, try rendering it!
+
+**Want a worked example?** Open `example_R_markdown/Example.Rmd` in the course
+repository: code, figures with captions, and text, using AVONET.
 
 ::: {.notes}
 The rest of class. A good choice of script: their Assignment 4 or their final
