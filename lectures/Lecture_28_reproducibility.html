@@ -1178,6 +1178,7 @@ display:block!important;
 <div class="plain">
 <p>Someone else, on another computer, can run your code and get your results.</p>
 </div>
+<p><strong>The quickest test is Lecture 26’s step 5:</strong> restart R and run the script top to bottom.</p>
 <aside class="notes">
 <p>Two minutes. “Someone else” includes you in two years, on a new laptop, after R has updated twice. That person is the most common user of your old code.</p>
 <style type="text/css">
@@ -1194,13 +1195,43 @@ display:block!important;
 </section>
 <section id="elements-of-reproducibility-the-five-ds" class="slide level2 smaller">
 <h2>Elements of reproducibility: the five D’s</h2>
-<p><strong>Design</strong> (structure and style)</p>
-<p><strong>Documentation</strong></p>
-<p><strong>Dependencies</strong></p>
-<p><strong>Data</strong></p>
-<p><strong>Deposit</strong></p>
+<p>None of these is new. You’ve met each one already:</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Where you’ve seen it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Design</strong> (structure and style)</td>
+<td>your own functions (Lecture 9); file names and sections (Lecture 26)</td>
+</tr>
+<tr class="even">
+<td><strong>Documentation</strong></td>
+<td>metadata (Lecture 4); comments that say why (Lectures 6 and 26)</td>
+</tr>
+<tr class="odd">
+<td><strong>Dependencies</strong></td>
+<td><code>install.packages()</code> versus <code>library()</code> (Lecture 4)</td>
+</tr>
+<tr class="even">
+<td><strong>Data</strong></td>
+<td>relative paths (Lecture 4); “runs anywhere” includes the data (Lecture 6)</td>
+</tr>
+<tr class="odd">
+<td><strong>Deposit</strong></td>
+<td>Git and GitHub (Lecture 2)</td>
+</tr>
+</tbody>
+</table>
 <aside class="notes">
-<p>One minute. The map for the first half of today: one section each.</p>
+<p>One minute. The map for the first half of today: one section each. The point of the second column is that today ties together habits they already have, and names the reason for them; the new pieces are renv, README files, roxygen comments and Zenodo.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -1251,6 +1282,7 @@ display:block!important;
 </tr>
 </tbody>
 </table>
+<p><strong>Inside them, Lecture 26’s file names:</strong> <code>01_download.R</code>, <code>02_clean.R</code> run in order.</p>
 <aside class="notes">
 <p>Two minutes. The course repository is an example: data/, R_scripts/, lectures/figures/. The point is that a stranger can guess where something lives.</p>
 <style type="text/css">
@@ -1271,6 +1303,7 @@ display:block!important;
 <p><strong>If you do something multiple times, make it a function.</strong></p>
 <p><strong>Make code modular.</strong></p>
 <p><strong>Break up scripts into different files</strong> (e.g., data cleaning, data analyses, etc.).</p>
+<p><strong>You’ve done this:</strong> the for loops in Lecture 6 and the functions you wrote in Lecture 9.</p>
 <aside class="notes">
 <p>Two minutes. The Lecture 6 for loop and the Lecture 9 functions were both this idea: write it once, use it many times, fix it in one place.</p>
 <style type="text/css">
@@ -1314,6 +1347,7 @@ display:block!important;
 <p><strong>Document what different sections do.</strong></p>
 <p><strong>Document any decisions or assumptions.</strong></p>
 <p><strong>Explain complicated bits of code.</strong></p>
+<p><strong>Comments say why, not what:</strong> Lecture 6, and again in Lecture 26.</p>
 <aside class="notes">
 <p>Two minutes. “Decisions” is the one people skip: why you dropped those 12 species, why you logged mass. That’s what a reviewer, or you in six months, will ask.</p>
 <style type="text/css">
@@ -1357,6 +1391,7 @@ display:block!important;
 </tr>
 </tbody>
 </table>
+<p><strong>A data README is the metadata from Lecture 4:</strong> what each column is, its units, when and where it was collected.</p>
 <aside class="notes">
 <p>Two minutes. Point at the course repository again: every folder in data/ has a README, and Lecture 4 used them to work out what the columns meant.</p>
 <style type="text/css">
@@ -1521,6 +1556,7 @@ display:block!important;
 <p><strong>R and R packages change over time.</strong></p>
 <p><strong>Code written at one time may not work in the future</strong> as things change.</p>
 <p><strong>It’s useful to note which versions of things you use.</strong></p>
+<p><strong>Lecture 4:</strong> <code>install.packages()</code> once per computer, <code>library()</code> every session. Neither records <em>which version</em> you got.</p>
 <aside class="notes">
 <p>Two minutes. sessionInfo() prints the R version and every loaded package’s version: the minimum to record.</p>
 <style type="text/css">
@@ -1587,12 +1623,38 @@ display:block!important;
 </section>
 <section id="data-1" class="slide level2 smaller">
 <h2>Data</h2>
-<p><strong>Keep raw data untouched,</strong> separate from clean data.</p>
-<p><strong>Use scripts for cleaning</strong> so that it can be replicated. Comments in cleaning scripts document your decisions and why you made them.</p>
-<p><strong>Use relative paths to load data.</strong></p>
-<p><strong>Data should be accessible to others.</strong></p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Where you’ve seen it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Keep raw data untouched,</strong> separate from clean data</td>
+<td>“never edit the raw file” (Lecture 26)</td>
+</tr>
+<tr class="even">
+<td><strong>Use scripts for cleaning,</strong> with comments on each decision</td>
+<td>the dplyr verbs (Lecture 7)</td>
+</tr>
+<tr class="odd">
+<td><strong>Use relative paths to load data</strong></td>
+<td>absolute versus relative (Lecture 4)</td>
+</tr>
+<tr class="even">
+<td><strong>Data should be accessible to others</strong></td>
+<td>“runs anywhere” includes the data (Lecture 6)</td>
+</tr>
+</tbody>
+</table>
 <aside class="notes">
-<p>Two minutes. Relative paths were Lecture 4. “Runs anywhere includes the data” was Lecture 6.</p>
+<p>Two minutes. Every row is a callback. Lecture 5 made the same point about the course repository: treat the data provided as read-only and work on copies.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -1654,7 +1716,7 @@ display:block!important;
 <section id="deposit-1" class="slide level2 smaller">
 <h2>Deposit</h2>
 <p>Like data, code should be deposited in a <strong>permanently archived</strong> location.</p>
-<p><strong>GitHub is a good step, but isn’t permanent.</strong></p>
+<p><strong>GitHub is a good step, but isn’t permanent.</strong> You’ve used it since Lecture 2.</p>
 <p><strong>Zenodo</strong> (<a href="https://zenodo.org/">zenodo.org</a>) can permanently archive GitHub code easily.</p>
 <p><strong>Zenodo assigns a DOI,</strong> so code can be cited.</p>
 <aside class="notes">
@@ -1985,7 +2047,7 @@ display:block!important;
 <span id="cb8-3"><a href aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Can have as many as you like.</strong></p>
 <p><strong>Begin with</strong> <code>```{r}</code> and <strong>end with</strong> <code>```</code>.</p>
-<p><strong>Optional arguments go inside <code>{r}</code>:</strong> whether messages and warnings should be shown, telling R not to run the chunk, figure sizes and captions. <a href="https://rstudio.github.io/cheatsheets/html/rmarkdown.html#chunk-options">Chunk options cheatsheet</a></p>
+<p><strong>Optional arguments go inside <code>{r}</code>:</strong> whether messages and warnings should be shown, telling R not to run the chunk, figure sizes and captions. Chunk options cheatsheet: <a href="https://rstudio.github.io/cheatsheets/html/rmarkdown.html#chunk-options">rstudio.github.io/cheatsheets/html/rmarkdown.html#chunk-options</a></p>
 <aside class="notes">
 <p>Two minutes. Ctrl/Cmd + Alt + I inserts a chunk. The most-used options: echo = FALSE (hide the code, show the output), eval = FALSE (show the code, don’t run it), message = FALSE and warning = FALSE.</p>
 <style type="text/css">
@@ -2034,7 +2096,7 @@ display:block!important;
 </tr>
 </tbody>
 </table>
-<p><a href="https://rstudio.github.io/cheatsheets/html/rmarkdown.html#write-with-markdown">Markdown cheatsheet</a></p>
+<p>Markdown cheatsheet: <a href="https://rstudio.github.io/cheatsheets/html/rmarkdown.html#write-with-markdown">rstudio.github.io/cheatsheets/html/rmarkdown.html#write-with-markdown</a></p>
 <aside class="notes">
 <p>Two minutes. The asterisks are the part people mix up: two on each side is bold, one is italics.</p>
 <style type="text/css">

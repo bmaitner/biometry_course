@@ -129,6 +129,9 @@ reproducible.
 Someone else, on another computer, can run your code and get your results.
 :::
 
+**The quickest test is Lecture 26's step 5:** restart R and run the script top
+to bottom.
+
 ::: {.notes}
 Two minutes. "Someone else" includes you in two years, on a new laptop, after
 R has updated twice. That person is the most common user of your old code.
@@ -136,18 +139,21 @@ R has updated twice. That person is the most common user of your old code.
 
 ## Elements of reproducibility: the five D's {.smaller}
 
-**Design** (structure and style)
+None of these is new. You've met each one already:
 
-**Documentation**
-
-**Dependencies**
-
-**Data**
-
-**Deposit**
+| | Where you've seen it |
+|---|---|
+| **Design** (structure and style) | your own functions (Lecture 9); file names and sections (Lecture 26) |
+| **Documentation** | metadata (Lecture 4); comments that say why (Lectures 6 and 26) |
+| **Dependencies** | `install.packages()` versus `library()` (Lecture 4) |
+| **Data** | relative paths (Lecture 4); "runs anywhere" includes the data (Lecture 6) |
+| **Deposit** | Git and GitHub (Lecture 2) |
 
 ::: {.notes}
-One minute. The map for the first half of today: one section each.
+One minute. The map for the first half of today: one section each. The point of
+the second column is that today ties together habits they already have, and
+names the reason for them; the new pieces are renv, README files, roxygen
+comments and Zenodo.
 :::
 
 # Design
@@ -164,6 +170,8 @@ One minute. The map for the first half of today: one section each.
 | `clean_data/` | data after your cleaning scripts |
 | `figures/` | output plots |
 
+**Inside them, Lecture 26's file names:** `01_download.R`, `02_clean.R` run in order.
+
 ::: {.notes}
 Two minutes. The course repository is an example: data/, R_scripts/,
 lectures/figures/. The point is that a stranger can guess where something lives.
@@ -179,6 +187,9 @@ lectures/figures/. The point is that a stranger can guess where something lives.
 
 **Break up scripts into different files** (e.g., data cleaning, data analyses,
 etc.).
+
+**You've done this:** the for loops in Lecture 6 and the functions you wrote in
+Lecture 9.
 
 ::: {.notes}
 Two minutes. The Lecture 6 for loop and the Lecture 9 functions were both this
@@ -208,6 +219,8 @@ One minute. A callback, not new material.
 
 **Explain complicated bits of code.**
 
+**Comments say why, not what:** Lecture 6, and again in Lecture 26.
+
 ::: {.notes}
 Two minutes. "Decisions" is the one people skip: why you dropped those 12
 species, why you logged mass. That's what a reviewer, or you in six months,
@@ -223,6 +236,9 @@ will ask.
 | **The project's root directory** | the purpose; anything special needed to run the code; can be simple or very detailed; links to any resulting publications |
 | **Other folders, where needed** | wherever information is helpful, e.g. data sources, file naming structure |
 | **Alongside datasets** | often the most helpful of all |
+
+**A data README is the metadata from Lecture 4:** what each column is, its
+units, when and where it was collected.
 
 ::: {.notes}
 Two minutes. Point at the course repository again: every folder in data/ has a
@@ -365,6 +381,9 @@ running, something changed.
 
 **It's useful to note which versions of things you use.**
 
+**Lecture 4:** `install.packages()` once per computer, `library()` every
+session. Neither records *which version* you got.
+
 ::: {.notes}
 Two minutes. sessionInfo() prints the R version and every loaded package's
 version: the minimum to record.
@@ -415,18 +434,16 @@ never need it, and renv covers the common cases.
 
 ## Data {.smaller}
 
-**Keep raw data untouched,** separate from clean data.
-
-**Use scripts for cleaning** so that it can be replicated. Comments in cleaning
-scripts document your decisions and why you made them.
-
-**Use relative paths to load data.**
-
-**Data should be accessible to others.**
+| | Where you've seen it |
+|---|---|
+| **Keep raw data untouched,** separate from clean data | "never edit the raw file" (Lecture 26) |
+| **Use scripts for cleaning,** with comments on each decision | the dplyr verbs (Lecture 7) |
+| **Use relative paths to load data** | absolute versus relative (Lecture 4) |
+| **Data should be accessible to others** | "runs anywhere" includes the data (Lecture 6) |
 
 ::: {.notes}
-Two minutes. Relative paths were Lecture 4. "Runs anywhere includes the data"
-was Lecture 6.
+Two minutes. Every row is a callback. Lecture 5 made the same point about the
+course repository: treat the data provided as read-only and work on copies.
 :::
 
 ## Data {.smaller}
@@ -455,7 +472,7 @@ movement data in data/Deer_movement, for example.
 
 Like data, code should be deposited in a **permanently archived** location.
 
-**GitHub is a good step, but isn't permanent.**
+**GitHub is a good step, but isn't permanent.** You've used it since Lecture 2.
 
 **Zenodo** ([zenodo.org](https://zenodo.org/)) can permanently archive GitHub
 code easily.
@@ -660,7 +677,8 @@ knitr::opts_chunk$set(echo = TRUE)
 
 **Optional arguments go inside `{r}`:** whether messages and warnings should be
 shown, telling R not to run the chunk, figure sizes and captions.
-[Chunk options cheatsheet](https://rstudio.github.io/cheatsheets/html/rmarkdown.html#chunk-options)
+Chunk options cheatsheet:
+[rstudio.github.io/cheatsheets/html/rmarkdown.html#chunk-options](https://rstudio.github.io/cheatsheets/html/rmarkdown.html#chunk-options)
 
 ::: {.notes}
 Two minutes. Ctrl/Cmd + Alt + I inserts a chunk. The most-used options:
@@ -688,7 +706,8 @@ authoring HTML, PDF, and MS Word documents.
 | `*text*` | *italics* |
 | `* item` at the start of a line | a bullet point |
 
-[Markdown cheatsheet](https://rstudio.github.io/cheatsheets/html/rmarkdown.html#write-with-markdown)
+Markdown cheatsheet:
+[rstudio.github.io/cheatsheets/html/rmarkdown.html#write-with-markdown](https://rstudio.github.io/cheatsheets/html/rmarkdown.html#write-with-markdown)
 
 ::: {.notes}
 Two minutes. The asterisks are the part people mix up: two on each side is bold,
