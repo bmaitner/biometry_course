@@ -88,17 +88,20 @@ worth the effort.
 
 ## Final presentations {.smaller}
 
-**During the scheduled final exam block** (December 5 to 10). The day and time
-are on Canvas.
+**Tuesday, December 8, 12:30 to 2:30 pm,** in this room. That's our final exam
+period.
+
+**Note the earlier start:** 12:30, not our usual 2:00.
 
 **Add your slides to the shared Google Slides file beforehand.**
 
 **Practice your timing** to make sure you're under 5 minutes.
 
 ::: {.notes}
-Two minutes. Put the confirmed day and time on this slide once the Academic
-Scheduling Team has assigned the exam slot (the syllabus still says TBD). The
-Google Slides link is on Canvas.
+Two minutes. The time is the registrar's standard exam slot for T/Th classes
+that start at 2:00 (the matrix lists 2:00 to 3:15, not our 2:00 to 3:50), and
+it is in the syllabus. Stress the 12:30 start: it's an hour and a half before
+class usually begins. The Google Slides link is on Canvas.
 :::
 
 ## Your turn: would you share it? {background-color="#f0f4f8" .smaller}
@@ -648,6 +651,8 @@ The slide to photograph.
 Coding time in class (optional).
 
 **Before the final:** prepare your presentations.
+
+**Final presentations: Tuesday, December 8, 12:30 to 2:30 pm,** in this room.
 
 ::: {.notes}
 The rest of class is project time. Circulate: this is the last chance to catch

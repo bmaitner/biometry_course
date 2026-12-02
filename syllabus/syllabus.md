@@ -168,11 +168,11 @@ I'll aim to have work graded within two weeks of the assignment closing date. In
 | — | Nov 26 Th | *Thanksgiving — No classes* |  |
 | 28 | Dec 1 T | Reproducibility; Work on making .rmd files | *R for Data Science*: Chapter 6; Test free week |
 | 29 | Dec 3 Th | Code and Data sharing; Work on projects in class | Test free week; <https://doi.org/10.1126/science.aab2374>; <https://doi.org/10.1002/ece3.70030>; last T/Th class meeting |
-| — | TBD | **Presentations of Final Project** (during the scheduled final exam block, Dec 5 – 10 — exact day and time TBD) | **Final Project Due** |
+| — | Dec 8 T | **Presentations of Final Project**, 12:30 – 2:30 pm in DAV 265 (the scheduled final exam period; note the earlier start) | **Final Project Due** |
 
 \* Note: The Schedule is subject to revision.
 
-**Fall 2026 University dates used above** (USF Office of the Registrar): classes begin Aug 24; Labor Day Sep 7 (a Monday, so it does not affect this course); Veterans Day Nov 11 (a Wednesday, so it does not affect this course); Thanksgiving Nov 26–27; Test Free Week Nov 28 – Dec 4; classes end Dec 4; final exams Dec 5–10. This course meets T/Th 2:00 – 3:50 pm, which is not one of the meeting patterns listed on the USF Standard Final Exam Matrix, so its exam slot is assigned by the Academic Scheduling Team rather than read off the matrix. The final exam day and time will be confirmed and posted here.
+**Fall 2026 University dates used above** (USF Office of the Registrar): classes begin Aug 24; Labor Day Sep 7 (a Monday, so it does not affect this course); Veterans Day Nov 11 (a Wednesday, so it does not affect this course); Thanksgiving Nov 26–27; Test Free Week Nov 28 – Dec 4; classes end Dec 4; final exams Dec 5–10. This course meets T/Th 2:00 – 3:50 pm, which is not one of the meeting patterns listed on the USF Standard Final Exam Matrix, so its exam slot was taken from the closest row of the matrix (T/Th classes starting at 2:00 pm): **Tuesday, December 8, 12:30 – 2:30 pm**, in the usual classroom.
 
 # USF Core Syllabus Policies
 
