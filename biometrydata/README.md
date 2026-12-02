@@ -1,6 +1,6 @@
 # biometrydata
 
-Every dataset used in Biometry (PCB 6455 / BSC 4933, USF), as an R package.
+Every dataset used in Biometry (PCB 6456C / BSC 4933, USF), as an R package.
 
 ## Install
 

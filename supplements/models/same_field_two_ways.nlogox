@@ -244,7 +244,7 @@ That is a lesson in itself: knowing **when and how the data were collected** can
 
 The **fitted size** monitor is the negative binomial's size parameter. Small values mean strong clumping. It grows without limit as the counts approach a Poisson.
 
-Supplement 2, *Where distributions come from*, PCB 6455 / BSC 4933: Biometry.
+Supplement 2, *Where distributions come from*, PCB 6456C / BSC 4933: Biometry.
 ]]></info>
   <turtleShapes>
     <shape name="default" rotatable="true" editableColorIndex="0">

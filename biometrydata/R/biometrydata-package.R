@@ -1,6 +1,6 @@
 #' biometrydata: datasets for the Biometry course
 #'
-#' Every dataset used in Biometry (PCB 6455 / BSC 4933), so that loading data in
+#' Every dataset used in Biometry (PCB 6456C / BSC 4933), so that loading data in
 #' class is `library(biometrydata)` rather than a long URL.
 #'
 #' Each dataset is identical to downloading the matching file from `data/` in

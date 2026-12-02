@@ -31,7 +31,7 @@
 
   }
 
-# The full course name, as the documents show it: "PCB 6455 / BSC 4933: Biometry"
+# The full course name, as the documents show it: "PCB 6456C / BSC 4933: Biometry"
 
   course_name <- function(info = read_course_info()) {
 
@@ -41,7 +41,7 @@
 
 # Turn named values into pandoc arguments, for example
 #   course_pandoc_args(subtitle = course_name())
-# gives c("--metadata", "subtitle=PCB 6455 / BSC 4933: Biometry")
+# gives c("--metadata", "subtitle=PCB 6456C / BSC 4933: Biometry")
 
   course_pandoc_args <- function(...) {
 

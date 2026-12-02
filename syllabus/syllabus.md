@@ -16,7 +16,7 @@ output:
 
 ![](images/usf_signature.png){width="2.5in"}
 
-**PCB 6455 / BSC 4933: Biometry**
+**PCB 6456C / BSC 4933: Biometry**
 
 CRN 92379/89986, Section #601, Credit Hours: 4
 

@@ -1,5 +1,5 @@
 Package: biometrydata
-Title: Datasets for the Biometry Course (PCB 6455 / BSC 4933)
+Title: Datasets for the Biometry Course (PCB 6456C / BSC 4933)
 Version: 0.1.0
 Authors@R: 
     person("Brian", "Maitner", , "bmaitner@gmail.com", role = c("aut", "cre"))

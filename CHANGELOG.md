@@ -6,6 +6,14 @@ the next offering are in `course_notes.md`.
 
 ## Fall 2026
 
+### December 2026
+
+- **2026-12-02.** The graduate course code is now PCB 6456C, matching Banner
+  and Canvas, in place of PCB 6455. It changed in `course.yml` and the
+  syllabus header, and in the places that spell it out: the `biometrydata`
+  package description and README, the comments in
+  `R_scripts/course_metadata.R`, and the NetLogo supplement model's info text.
+
 ### November 2026
 
 - **2026-11-29.** The instructor's name, course code, course title and

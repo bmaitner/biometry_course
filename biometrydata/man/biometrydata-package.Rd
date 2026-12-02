@@ -6,7 +6,7 @@
 \alias{biometrydata-package}
 \title{biometrydata: datasets for the Biometry course}
 \description{
-Every dataset used in Biometry (PCB 6455 / BSC 4933), so that loading data in
+Every dataset used in Biometry (PCB 6456C / BSC 4933), so that loading data in
 class is \code{library(biometrydata)} rather than a long URL.
 }
 \details{
