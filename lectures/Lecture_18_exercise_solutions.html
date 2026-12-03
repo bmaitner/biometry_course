@@ -1054,7 +1054,7 @@ margin-right: 0; }
 
 <section id="title-slide" class="quarto-title-block center">
   <h1 class="title">Model comparisons: worked solutions</h1>
-  <p class="subtitle">PCB 6455 / BSC 4933: Biometry   |   Lecture 18</p>
+  <p class="subtitle">PCB 6456C / BSC 4933: Biometry   |   Lecture 18</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -1089,20 +1089,19 @@ display:block!important;
 <h2>Setting up</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(bbmle)</span>
-<span id="cb1-2"><a href aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(emdbook)</span>
-<span id="cb1-3"><a href aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-4"><a href aria-hidden="true" tabindex="-1"></a>occ <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;https://github.com/bmaitner/biometry_course/raw/refs/heads/main/data/class_examples/bobwhite_occupancy.csv&quot;</span>)</span>
-<span id="cb1-5"><a href aria-hidden="true" tabindex="-1"></a>counts <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;https://github.com/bmaitner/biometry_course/raw/refs/heads/main/data/class_examples/bobwhite_counts.csv&quot;</span>)</span>
-<span id="cb1-6"><a href aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-7"><a href aria-hidden="true" tabindex="-1"></a>occ_nll2 <span class="ot">&lt;-</span> <span class="cf">function</span>(params, n_occupied, n_routes, elapsed){</span>
-<span id="cb1-8"><a href aria-hidden="true" tabindex="-1"></a>  p <span class="ot">&lt;-</span> <span class="fu">plogis</span>(params[<span class="dv">1</span>] <span class="sc">+</span> params[<span class="dv">2</span>] <span class="sc">*</span> elapsed)</span>
-<span id="cb1-9"><a href aria-hidden="true" tabindex="-1"></a>  <span class="sc">-</span><span class="fu">sum</span>(<span class="fu">dbinom</span>(n_occupied, <span class="at">size =</span> n_routes, <span class="at">prob =</span> p, <span class="at">log =</span> <span class="cn">TRUE</span>))</span>
-<span id="cb1-10"><a href aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb1-11"><a href aria-hidden="true" tabindex="-1"></a><span class="fu">parnames</span>(occ_nll2) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;a&quot;</span>, <span class="st">&quot;b&quot;</span>)</span>
-<span id="cb1-12"><a href aria-hidden="true" tabindex="-1"></a>occ_data <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">n_occupied =</span> occ<span class="sc">$</span>n_occupied, <span class="at">n_routes =</span> occ<span class="sc">$</span>n_routes,</span>
-<span id="cb1-13"><a href aria-hidden="true" tabindex="-1"></a>                 <span class="at">elapsed =</span> occ<span class="sc">$</span>elapsed)</span>
-<span id="cb1-14"><a href aria-hidden="true" tabindex="-1"></a>m_occ <span class="ot">&lt;-</span> <span class="fu">mle2</span>(<span class="at">minuslogl =</span> occ_nll2, <span class="at">start =</span> <span class="fu">c</span>(<span class="at">a =</span> <span class="dv">2</span>, <span class="at">b =</span> <span class="sc">-</span><span class="fl">0.05</span>), <span class="at">data =</span> occ_data)</span>
-<span id="cb1-15"><a href aria-hidden="true" tabindex="-1"></a>m_occ<span class="sc">@</span>min</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-2"><a href aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href aria-hidden="true" tabindex="-1"></a>occ <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;https://github.com/bmaitner/biometry_course/raw/refs/heads/main/data/class_examples/bobwhite_occupancy.csv&quot;</span>)</span>
+<span id="cb1-4"><a href aria-hidden="true" tabindex="-1"></a>counts <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;https://github.com/bmaitner/biometry_course/raw/refs/heads/main/data/class_examples/bobwhite_counts.csv&quot;</span>)</span>
+<span id="cb1-5"><a href aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href aria-hidden="true" tabindex="-1"></a>occ_nll2 <span class="ot">&lt;-</span> <span class="cf">function</span>(params, n_occupied, n_routes, elapsed){</span>
+<span id="cb1-7"><a href aria-hidden="true" tabindex="-1"></a>  p <span class="ot">&lt;-</span> <span class="fu">plogis</span>(params[<span class="dv">1</span>] <span class="sc">+</span> params[<span class="dv">2</span>] <span class="sc">*</span> elapsed)</span>
+<span id="cb1-8"><a href aria-hidden="true" tabindex="-1"></a>  <span class="sc">-</span><span class="fu">sum</span>(<span class="fu">dbinom</span>(n_occupied, <span class="at">size =</span> n_routes, <span class="at">prob =</span> p, <span class="at">log =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb1-9"><a href aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-10"><a href aria-hidden="true" tabindex="-1"></a><span class="fu">parnames</span>(occ_nll2) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;a&quot;</span>, <span class="st">&quot;b&quot;</span>)</span>
+<span id="cb1-11"><a href aria-hidden="true" tabindex="-1"></a>occ_data <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">n_occupied =</span> occ<span class="sc">$</span>n_occupied, <span class="at">n_routes =</span> occ<span class="sc">$</span>n_routes,</span>
+<span id="cb1-12"><a href aria-hidden="true" tabindex="-1"></a>                 <span class="at">elapsed =</span> occ<span class="sc">$</span>elapsed)</span>
+<span id="cb1-13"><a href aria-hidden="true" tabindex="-1"></a>m_occ <span class="ot">&lt;-</span> <span class="fu">mle2</span>(<span class="at">minuslogl =</span> occ_nll2, <span class="at">start =</span> <span class="fu">c</span>(<span class="at">a =</span> <span class="dv">2</span>, <span class="at">b =</span> <span class="sc">-</span><span class="fl">0.05</span>), <span class="at">data =</span> occ_data)</span>
+<span id="cb1-14"><a href aria-hidden="true" tabindex="-1"></a>m_occ<span class="sc">@</span>min</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 56.68807</code></pre>
 </div>
@@ -1205,56 +1204,83 @@ m_flat  9257.5  178.1 2 </code></pre>
 <p><code>m_both</code> is best by a wide margin. Year against development is <strong>not</strong> a nested pair, so only AIC can rank those two; development alone beats year alone by about 43 units.</p>
 </div>
 </section>
-<section id="the-fir-models" class="slide level2 smaller">
-<h2>The fir models</h2>
+<section id="the-two-species" class="slide level2 smaller">
+<h2>The two species</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(FirDBHFec_sum)</span>
-<span id="cb17-2"><a href aria-hidden="true" tabindex="-1"></a>fir <span class="ot">&lt;-</span> FirDBHFec_sum</span>
-<span id="cb17-3"><a href aria-hidden="true" tabindex="-1"></a>fir<span class="sc">$</span>fecundity <span class="ot">&lt;-</span> <span class="fu">as.integer</span>(fir<span class="sc">$</span>fecundity)</span>
-<span id="cb17-4"><a href aria-hidden="true" tabindex="-1"></a>fir <span class="ot">&lt;-</span> <span class="fu">na.omit</span>(fir)</span>
-<span id="cb17-5"><a href aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-6"><a href aria-hidden="true" tabindex="-1"></a>fir_model <span class="ot">&lt;-</span> fecundity <span class="sc">~</span> <span class="fu">dnbinom</span>(<span class="at">mu =</span> a <span class="sc">*</span> DBH<span class="sc">^</span>b, <span class="at">size =</span> k)</span>
-<span id="cb17-7"><a href aria-hidden="true" tabindex="-1"></a>fir_start <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">a =</span> <span class="dv">1</span>, <span class="at">b =</span> <span class="dv">1</span>, <span class="at">k =</span> <span class="dv">1</span>)</span>
-<span id="cb17-8"><a href aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-9"><a href aria-hidden="true" tabindex="-1"></a>nbfit<span class="fl">.0</span>   <span class="ot">&lt;-</span> <span class="fu">mle2</span>(fir_model, <span class="at">start =</span> fir_start, <span class="at">data =</span> fir)</span>
-<span id="cb17-10"><a href aria-hidden="true" tabindex="-1"></a>nbfit.a   <span class="ot">&lt;-</span> <span class="fu">mle2</span>(fir_model, <span class="at">start =</span> fir_start, <span class="at">data =</span> fir, <span class="at">parameters =</span> <span class="fu">list</span>(a <span class="sc">~</span> pop))</span>
-<span id="cb17-11"><a href aria-hidden="true" tabindex="-1"></a>nbfit.b   <span class="ot">&lt;-</span> <span class="fu">mle2</span>(fir_model, <span class="at">start =</span> fir_start, <span class="at">data =</span> fir, <span class="at">parameters =</span> <span class="fu">list</span>(b <span class="sc">~</span> pop))</span>
-<span id="cb17-12"><a href aria-hidden="true" tabindex="-1"></a>nbfit.ab  <span class="ot">&lt;-</span> <span class="fu">mle2</span>(fir_model, <span class="at">start =</span> fir_start, <span class="at">data =</span> fir, <span class="at">parameters =</span> <span class="fu">list</span>(a <span class="sc">~</span> pop, b <span class="sc">~</span> pop))</span>
-<span id="cb17-13"><a href aria-hidden="true" tabindex="-1"></a>nbfit.k   <span class="ot">&lt;-</span> <span class="fu">mle2</span>(fir_model, <span class="at">start =</span> fir_start, <span class="at">data =</span> fir, <span class="at">parameters =</span> <span class="fu">list</span>(k <span class="sc">~</span> pop))</span>
-<span id="cb17-14"><a href aria-hidden="true" tabindex="-1"></a>nbfit.abk <span class="ot">&lt;-</span> <span class="fu">mle2</span>(fir_model, <span class="at">start =</span> fir_start, <span class="at">data =</span> fir,</span>
-<span id="cb17-15"><a href aria-hidden="true" tabindex="-1"></a>                  <span class="at">parameters =</span> <span class="fu">list</span>(a <span class="sc">~</span> pop, b <span class="sc">~</span> pop, k <span class="sc">~</span> pop))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href aria-hidden="true" tabindex="-1"></a>birds <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;https://github.com/bmaitner/biometry_course/raw/refs/heads/main/data/class_examples/bbs_two_species.csv&quot;</span>)</span>
+<span id="cb17-2"><a href aria-hidden="true" tabindex="-1"></a>birds<span class="sc">$</span>species <span class="ot">&lt;-</span> <span class="fu">factor</span>(birds<span class="sc">$</span>species, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">&quot;cardinal&quot;</span>, <span class="st">&quot;bobwhite&quot;</span>))</span>
+<span id="cb17-3"><a href aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-4"><a href aria-hidden="true" tabindex="-1"></a>form <span class="ot">&lt;-</span> count <span class="sc">~</span> <span class="fu">dnbinom</span>(<span class="at">mu =</span> <span class="fu">exp</span>(log_mu0 <span class="sc">+</span> b <span class="sc">*</span> frac_built), <span class="at">size =</span> <span class="fu">exp</span>(log_k))</span>
+<span id="cb17-5"><a href aria-hidden="true" tabindex="-1"></a>start <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">log_mu0 =</span> <span class="dv">2</span>, <span class="at">b =</span> <span class="dv">0</span>, <span class="at">log_k =</span> <span class="dv">0</span>)</span>
+<span id="cb17-6"><a href aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-7"><a href aria-hidden="true" tabindex="-1"></a>m_same <span class="ot">&lt;-</span> <span class="fu">mle2</span>(form, <span class="at">start =</span> start, <span class="at">data =</span> birds)</span>
+<span id="cb17-8"><a href aria-hidden="true" tabindex="-1"></a>m_mu   <span class="ot">&lt;-</span> <span class="fu">mle2</span>(form, <span class="at">start =</span> start, <span class="at">data =</span> birds, <span class="at">parameters =</span> <span class="fu">list</span>(log_mu0 <span class="sc">~</span> species))</span>
+<span id="cb17-9"><a href aria-hidden="true" tabindex="-1"></a>m_b    <span class="ot">&lt;-</span> <span class="fu">mle2</span>(form, <span class="at">start =</span> start, <span class="at">data =</span> birds, <span class="at">parameters =</span> <span class="fu">list</span>(b <span class="sc">~</span> species))</span>
+<span id="cb17-10"><a href aria-hidden="true" tabindex="-1"></a>m_mub  <span class="ot">&lt;-</span> <span class="fu">mle2</span>(form, <span class="at">start =</span> start, <span class="at">data =</span> birds,</span>
+<span id="cb17-11"><a href aria-hidden="true" tabindex="-1"></a>               <span class="at">parameters =</span> <span class="fu">list</span>(log_mu0 <span class="sc">~</span> species, b <span class="sc">~</span> species))</span>
+<span id="cb17-12"><a href aria-hidden="true" tabindex="-1"></a>m_muk  <span class="ot">&lt;-</span> <span class="fu">mle2</span>(form, <span class="at">start =</span> start, <span class="at">data =</span> birds,</span>
+<span id="cb17-13"><a href aria-hidden="true" tabindex="-1"></a>               <span class="at">parameters =</span> <span class="fu">list</span>(log_mu0 <span class="sc">~</span> species, log_k <span class="sc">~</span> species))</span>
+<span id="cb17-14"><a href aria-hidden="true" tabindex="-1"></a>m_all  <span class="ot">&lt;-</span> <span class="fu">mle2</span>(form, <span class="at">start =</span> start, <span class="at">data =</span> birds,</span>
+<span id="cb17-15"><a href aria-hidden="true" tabindex="-1"></a>               <span class="at">parameters =</span> <span class="fu">list</span>(log_mu0 <span class="sc">~</span> species, b <span class="sc">~</span> species, log_k <span class="sc">~</span> species))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Storing the formula and the start list once saves retyping them six times. Typing each model out in full, as on the slides, gives the same fits.</p>
+<p>With the package installed, <code>birds &lt;- bbs_two_species</code> gives the same table.</p>
 </section>
 <section id="comparing-them" class="slide level2 smaller">
 <h2>Comparing them</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href aria-hidden="true" tabindex="-1"></a><span class="fu">AICtab</span>(nbfit<span class="fl">.0</span>, nbfit.a, nbfit.b, nbfit.ab, nbfit.k, nbfit.abk,</span>
-<span id="cb18-2"><a href aria-hidden="true" tabindex="-1"></a>       <span class="at">base =</span> <span class="cn">TRUE</span>, <span class="at">weights =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href aria-hidden="true" tabindex="-1"></a><span class="fu">AICtab</span>(m_same, m_mu, m_b, m_mub, m_muk, m_all, <span class="at">base =</span> <span class="cn">TRUE</span>, <span class="at">weights =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>          AIC    dAIC   df weight
-nbfit.abk 2882.9    0.0 6  0.8344
-nbfit.k   2886.2    3.3 4  0.1588
-nbfit.ab  2893.5   10.6 5  0.0042
-nbfit.b   2896.1   13.2 4  0.0011
-nbfit.0   2897.0   14.1 3  &lt;0.001
-nbfit.a   2897.1   14.2 4  &lt;0.001</code></pre>
+<pre><code>       AIC    dAIC   df weight
+m_all  1079.6    0.0 6  0.901 
+m_muk  1084.0    4.4 5  0.099 
+m_mub  1098.7   19.1 5  &lt;0.001
+m_mu   1105.2   25.6 4  &lt;0.001
+m_b    1174.5   94.9 4  &lt;0.001
+m_same 1208.6  129.0 3  &lt;0.001</code></pre>
 </div>
 </div>
 <div class="fragment">
-<p>All three parameters differ between populations in the best model, but most of the gain is from <code>k</code>: <code>nbfit.k</code> alone is about 11 AIC units better than <code>nbfit.0</code>. Wave stands have the smaller <code>k</code>, so their trees are more variable.</p>
+<p><code>m_all</code> is best: the species differ in all three ways.</p>
 </div>
+</section>
+<section id="back-transforming-m_all" class="slide level2 smaller">
+<h2>Back-transforming <code>m_all</code></h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href aria-hidden="true" tabindex="-1"></a>cf <span class="ot">&lt;-</span> <span class="fu">coef</span>(m_all)</span>
+<span id="cb20-2"><a href aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-3"><a href aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(cf[<span class="st">&quot;log_mu0.(Intercept)&quot;</span>])                               <span class="co"># cardinals, nothing built</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>log_mu0.(Intercept) 
+           54.02419 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(cf[<span class="st">&quot;log_mu0.(Intercept)&quot;</span>] <span class="sc">+</span> cf[<span class="st">&quot;log_mu0.speciesbobwhite&quot;</span>]) <span class="co"># bobwhite, nothing built</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>log_mu0.(Intercept) 
+           8.048755 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href aria-hidden="true" tabindex="-1"></a><span class="fu">log</span>(<span class="dv">2</span>) <span class="sc">/</span> <span class="fu">abs</span>(cf[<span class="st">&quot;b.(Intercept)&quot;</span>])                            <span class="co"># cardinals halve every...</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>b.(Intercept) 
+    0.3682323 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href aria-hidden="true" tabindex="-1"></a><span class="fu">log</span>(<span class="dv">2</span>) <span class="sc">/</span> <span class="fu">abs</span>(cf[<span class="st">&quot;b.(Intercept)&quot;</span>] <span class="sc">+</span> cf[<span class="st">&quot;b.speciesbobwhite&quot;</span>])  <span class="co"># bobwhite halve every...</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>b.(Intercept) 
+    0.0921755 </code></pre>
+</div>
+</div>
+<p>Cardinals: about 54 birds where nothing is built, halving with every 37% of development. Bobwhite: about 8, halving with every 9%. Bobwhite also have the smaller <code>k</code>, so they are patchier from route to route.</p>
 </section>
 <section id="additional-practice-does-the-development-effect-change-over-time" class="slide level2 smaller">
 <h2>Additional practice: does the development effect change over time?</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href aria-hidden="true" tabindex="-1"></a>m_int <span class="ot">&lt;-</span> <span class="fu">mle2</span>(count <span class="sc">~</span> <span class="fu">dnbinom</span>(<span class="at">mu =</span> mu0 <span class="sc">*</span> <span class="fu">exp</span>(b <span class="sc">*</span> frac_built <span class="sc">+</span> r <span class="sc">*</span> elapsed <span class="sc">+</span></span>
-<span id="cb20-2"><a href aria-hidden="true" tabindex="-1"></a>                                           i <span class="sc">*</span> frac_built <span class="sc">*</span> elapsed),</span>
-<span id="cb20-3"><a href aria-hidden="true" tabindex="-1"></a>                              <span class="at">size =</span> k),</span>
-<span id="cb20-4"><a href aria-hidden="true" tabindex="-1"></a>              <span class="at">start =</span> <span class="fu">list</span>(<span class="at">mu0 =</span> <span class="dv">15</span>, <span class="at">b =</span> <span class="sc">-</span><span class="dv">3</span>, <span class="at">r =</span> <span class="sc">-</span><span class="fl">0.03</span>, <span class="at">i =</span> <span class="dv">0</span>, <span class="at">k =</span> <span class="fl">1.4</span>),</span>
-<span id="cb20-5"><a href aria-hidden="true" tabindex="-1"></a>              <span class="at">data =</span> counts)</span>
-<span id="cb20-6"><a href aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-7"><a href aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(m_both, m_int)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href aria-hidden="true" tabindex="-1"></a>m_int <span class="ot">&lt;-</span> <span class="fu">mle2</span>(count <span class="sc">~</span> <span class="fu">dnbinom</span>(<span class="at">mu =</span> mu0 <span class="sc">*</span> <span class="fu">exp</span>(b <span class="sc">*</span> frac_built <span class="sc">+</span> r <span class="sc">*</span> elapsed <span class="sc">+</span></span>
+<span id="cb28-2"><a href aria-hidden="true" tabindex="-1"></a>                                           i <span class="sc">*</span> frac_built <span class="sc">*</span> elapsed),</span>
+<span id="cb28-3"><a href aria-hidden="true" tabindex="-1"></a>                              <span class="at">size =</span> k),</span>
+<span id="cb28-4"><a href aria-hidden="true" tabindex="-1"></a>              <span class="at">start =</span> <span class="fu">list</span>(<span class="at">mu0 =</span> <span class="dv">15</span>, <span class="at">b =</span> <span class="sc">-</span><span class="dv">3</span>, <span class="at">r =</span> <span class="sc">-</span><span class="fl">0.03</span>, <span class="at">i =</span> <span class="dv">0</span>, <span class="at">k =</span> <span class="fl">1.4</span>),</span>
+<span id="cb28-5"><a href aria-hidden="true" tabindex="-1"></a>              <span class="at">data =</span> counts)</span>
+<span id="cb28-6"><a href aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-7"><a href aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(m_both, m_int)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Likelihood Ratio Tests
 Model 1: m_both, count~dnbinom(mu=mu0*exp(b*frac_built+r*elapsed),size=k)
@@ -1264,7 +1290,7 @@ Model 2: m_int, count~dnbinom(mu=mu0*exp(b*frac_built+r*elapsed+
 1      4   9071.4                     
 2      5   9069.2 2.2179  1     0.1364</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href aria-hidden="true" tabindex="-1"></a><span class="fu">AICtab</span>(m_both, m_int, <span class="at">base =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href aria-hidden="true" tabindex="-1"></a><span class="fu">AICtab</span>(m_both, m_int, <span class="at">base =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>       AIC    dAIC   df
 m_int  9079.2    0.0 5 

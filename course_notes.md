@@ -220,6 +220,11 @@ with APIs.
   and 12 finished 30, 40 and 50 minutes early; adding ten slides of worked
   examples on course data (Lecture 12) fixed it, and Lecture 13 then filled the
   period. Add practice before adding explanation.
+- **The exception: leave the last class short (Lecture 29).** It finished about
+  40 minutes early, and the spare time was some of the most useful of the
+  semester. It went to personalized help and feedback on each student's final
+  analyses, five days before the presentations. Keep that block open rather than
+  adding slides.
 - **Open-ended exercises can stay unfinished.** Lecture 14's reef exercise was
   hard and students didn't finish it; the struggle was productive. A solutions
   deck posted after class removes the "did I get it right" anxiety without
@@ -257,6 +262,7 @@ about four quick questions.
 | 13 | Full period, once its setup slide was in. |
 | 18 | A bit long at 46 slides plus a quiz, an assignment introduction and a package install; trimmed to 41 afterwards. |
 | 23 | About 20 minutes early. |
+| 29 | About 40 minutes early, and that was right: the time went to one-on-one help with final analyses. Don't fill it. |
 
 Across Lectures 5 to 7 the front of each rebuilt deck ran 10 to 15 minutes over
 estimate, and the in-class work at the end absorbed it every time.
