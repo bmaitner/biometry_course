@@ -516,9 +516,10 @@ p19$fit and p19$se.fit.
 Agreement with the recipe to within a few tenths of a percent: two routes to the
 same answer.
 
-What there is NOT: a built-in prediction interval for a GLM (where the next
+What predict() does NOT give: a prediction interval for a GLM (where the next
 year's count of occupied routes will land). For that, Lecture 21's recipe is
-still the way: draw, compute, then simulate rbinom() around each draw.
+still the way: draw, compute, then simulate rbinom() around each draw. The
+notes on "The same band, the easy way" give the one-line shortcut (ggeffects).
 :::
 
 ## What that line does {.smaller}
@@ -652,8 +653,15 @@ handy for factors: emmeans(fit, ~ group, type = "response") gives every group's
 mean or probability with an interval in one line. A third package, ggeffects
 (predict_response()), is common in ecology papers and does the same job.
 
-None of them gives a prediction interval for a GLM. That is still Lecture 21's
-recipe.
+Only ggeffects gives a prediction interval for a GLM:
+`plot(predict_response(fit, terms = c("x [all]", "group"), interval = "prediction"), show_data = TRUE)`
+draws the curves, the bands where new
+observations should land, and the raw points, in one line. On a test Poisson
+model its bands matched Lecture 21's recipe to within a count. marginaleffects
+and emmeans give confidence intervals only, so their bands (plot_predictions()
+included) will miss most of the raw points: that is a confidence interval doing
+its job, not a bad fit. Students who want to know what ggeffects is doing can
+check it against Lecture 21's recipe.
 :::
 
 # Yes/no data: which songbirds migrate?
@@ -1281,7 +1289,7 @@ before it died. A presence/absence GLM is a first look, not the whole story.
 
 An interval on a `glm()` prediction: `se.fit = TRUE` on the link scale, then
 undo the link, or `predictions()` and `emmeans()`. For a prediction interval,
-Lecture 21's recipe.
+Lecture 21's recipe, or `ggeffects::predict_response(fit, interval = "prediction")`.
 
 ::: {.notes}
 The slide to photograph, with Tuesday's "Which formula, when". Every row above

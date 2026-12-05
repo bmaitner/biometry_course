@@ -1553,7 +1553,7 @@ display:block!important;
 <p>Three minutes to type and run; the next two slides take it apart. This is the shortcut promised at the end of Lecture 21, for glm().</p>
 <p>type = “link” asks for the logit, not the probability, and se.fit = TRUE adds its standard error. predict() then returns a list, which is why the pieces are p19<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mi>i</mi><mi>t</mi><mi>a</mi><mi>n</mi><mi>d</mi><mi>p</mi><mn>19</mn></mrow><annotation encoding="application/x-tex">fit and p19</annotation></semantics></math>se.fit.</p>
 <p>Agreement with the recipe to within a few tenths of a percent: two routes to the same answer.</p>
-<p>What there is NOT: a built-in prediction interval for a GLM (where the next year’s count of occupied routes will land). For that, Lecture 21’s recipe is still the way: draw, compute, then simulate rbinom() around each draw.</p>
+<p>What predict() does NOT give: a prediction interval for a GLM (where the next year’s count of occupied routes will land). For that, Lecture 21’s recipe is still the way: draw, compute, then simulate rbinom() around each draw. The notes on “The same band, the easy way” give the one-line shortcut (ggeffects).</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -1680,7 +1680,7 @@ display:block!important;
 <p>Three minutes, more if the installs are slow; anyone still installing can watch and type it later. Both are on CRAN and install as binaries on Windows and Mac.</p>
 <p>Do it by hand first, then the easy way, as with lm() on Tuesday: now that students have built the interval on the link scale themselves, they know what the package is doing, and can check it.</p>
 <p>Which to use: marginaleffects is the more general (predictions, comparisons, slopes, for almost any model, and the songbird figure later today). emmeans is the standard for comparing group means (“estimated marginal means”), and is handy for factors: emmeans(fit, ~ group, type = “response”) gives every group’s mean or probability with an interval in one line. A third package, ggeffects (predict_response()), is common in ecology papers and does the same job.</p>
-<p>None of them gives a prediction interval for a GLM. That is still Lecture 21’s recipe.</p>
+<p>Only ggeffects gives a prediction interval for a GLM: <code>plot(predict_response(fit, terms = c(&quot;x [all]&quot;, &quot;group&quot;), interval = &quot;prediction&quot;), show_data = TRUE)</code> draws the curves, the bands where new observations should land, and the raw points, in one line. On a test Poisson model its bands matched Lecture 21’s recipe to within a count. marginaleffects and emmeans give confidence intervals only, so their bands (plot_predictions() included) will miss most of the raw points: that is a confidence interval doing its job, not a bad fit. Students who want to know what ggeffects is doing can check it against Lecture 21’s recipe.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -2273,7 +2273,7 @@ display:block!important;
 </tr>
 </tbody>
 </table>
-<p>An interval on a <code>glm()</code> prediction: <code>se.fit = TRUE</code> on the link scale, then undo the link, or <code>predictions()</code> and <code>emmeans()</code>. For a prediction interval, Lecture 21’s recipe.</p>
+<p>An interval on a <code>glm()</code> prediction: <code>se.fit = TRUE</code> on the link scale, then undo the link, or <code>predictions()</code> and <code>emmeans()</code>. For a prediction interval, Lecture 21’s recipe, or <code>ggeffects::predict_response(fit, interval = &quot;prediction&quot;)</code>.</p>
 <aside class="notes">
 <p>The slide to photograph, with Tuesday’s “Which formula, when”. Every row above mle2() is a shortcut for a model students could write by hand; the last row is for when the shortcuts run out, which happens in real biology more often than textbooks suggest.</p>
 <style type="text/css">
