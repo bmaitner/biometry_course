@@ -4,7 +4,7 @@ This repo contains materials related to a statistical ecology course I'm teachin
 
 **The lecture slides are online at <https://bmaitner.github.io/biometry_course/>**, along with the exercise solutions and supplements. The site is rebuilt from this repository whenever a deck changes.
 
-[![DOI](https://zenodo.org/badge/1038173254.svg)](https://doi.org/10.5281/zenodo.17923198)
+[![DOI](https://zenodo.org/badge/github/1285196377.svg)](https://doi.org/10.5281/zenodo.24987918)
 
 Several scripts load data over the network, some of them through `tinyurl.com` short links. Those links and what they point to are documented in [data/short_links.md](data/short_links.md).
 

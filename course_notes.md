@@ -171,12 +171,6 @@ with APIs.
 
 ## Infrastructure
 
-- [ ] **Cut a release and mint a Zenodo DOI for this repository at the end of
-  the semester.** The DOI badge in `README.md` (10.5281/zenodo.17923198) archives
-  the predecessor repository's v1.2025 release, not this one; `biometry_course`
-  has no releases yet. Enable the Zenodo GitHub integration **first**, then
-  publish the tag: Zenodo only archives releases made after it starts watching.
-  Relabeling the badge in the meantime was considered and declined (2026-10-19).
 - [ ] **Decide whether the course site replaces or supplements the Canvas
   links**, at the start of the next offering rather than mid-semester. The site
   (<https://bmaitner.github.io/biometry_course/>) went up 2026-11-24; see

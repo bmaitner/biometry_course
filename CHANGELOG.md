@@ -8,6 +8,11 @@ the next offering are in `course_notes.md`.
 
 ### December 2026
 
+- **2026-12-08.** This repository has its own Zenodo DOI,
+  [10.5281/zenodo.24987918](https://doi.org/10.5281/zenodo.24987918). The README
+  badge now points to it, replacing the badge for the Fall 2025 predecessor
+  repository (10.5281/zenodo.17923198, still listed under Fall 2025 below).
+
 - **2026-12-02.** The graduate course code is now PCB 6456C, matching Banner
   and Canvas, in place of PCB 6455. It changed in `course.yml` and the
   syllabus header, and in the places that spell it out: the `biometrydata`
