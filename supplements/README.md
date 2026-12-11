@@ -93,6 +93,8 @@ enough depth to anchor weeks of a future course. A few are both.
 | **Phylogenetics** (new request) | requested | Medium | **High** |
 | **Genetics** (new request) | requested | Medium | **High** |
 | **Structural equation models**: path analysis, piecewise SEM | built, not requested | Medium | **High** |
+| **Autocorrelation**: detecting and fixing it, in time and in space | added Dec 2026 | **High** | **High** |
+| **Circular statistics**: directions, angles, time of day | added Dec 2026 | Low | Medium |
 
 "Wanted, unranked" means the students said they wanted all of the topics, and
 these were not among the four they put first. "Not requested" means nobody asked
@@ -258,6 +260,101 @@ project: a student with a multi-variable observational dataset could use it
 there, and that is the one place in the course where they would be allowed to. In
 a Biometry II it is two or three weeks rather than one: path analysis, piecewise
 SEM, then latent variables and the covariance-based tradition.
+
+## Added after the semester: autocorrelation and circular statistics
+
+Added 2026-12-11, after the course ended, so neither has a student ranking.
+Not yet specified or built.
+
+**Autocorrelation, temporal and spatial: the fixes, not just the warning.**
+Lecture 25 gets students as far as recognizing the problem. Its "Beyond groups"
+part ("Rows can be linked without a group", "Is it in your data?") names time,
+space and ancestry as ways rows can be alike. It shows how to look
+(`acf(residuals(m))`, residuals on a map, `DHARMa::testSpatialAutocorrelation()`)
+and lists packages, but by design it flags rather than teaches. Students are
+told to say so in their write-up, and that their intervals are probably too
+narrow. This supplement would be the next step: fitting a model that accounts
+for it. Why it scores High for the current semester as well as for a Biometry
+II:
+
+- **Students already meet it.** Lecture 15 names the independence of
+  neighboring BBS routes as an assumption. Lecture 16's notes point out that
+  `frac_built` is measured once per route, "not a time series". The bobwhite
+  routes, counted year after year, are Lecture 25's own example of autocorrelation
+  in time. Final projects on surveys, transects or repeat visits run into it as
+  a matter of course.
+- **One tool covers both halves, and phylogenetics too.** `nlme::gls()` takes a
+  correlation structure: `corAR1()` for time, `corExp()` or `corSpher()` for
+  space, and `ape`'s `corBrownian()` or `corPagel()` for a tree. Teaching that
+  once makes this module, geospatial and phylogenetics a natural group, all
+  about data points that are not independent (see the phylogenetics note under
+  "What the students said"). `glmmTMB` (`ar1()`, `exp()`, `mat()`) and `mgcv`
+  spatial smooths are the count-data routes, which tie back to Lecture 24.
+- **A shape that suits a supplement:** fit the naive model, find the pattern in
+  its residuals with Lecture 25's checks, refit with a correlation structure,
+  then compare the intervals. The payoff is visible: the estimate barely moves,
+  but the interval widens, which is the bias Lecture 25 warned about.
+
+**A worked model students already reach for.** One Fall 2026 final project
+(seen in grading, December 2026) fitted, in this shape:
+
+```r
+glmmTMB(count ~ year * habitat + (1 | site) +
+          ar1(year_factor + 0 | station),
+        family = nbinom2, data = surveys)
+```
+
+That is: a negative binomial count, a trend that differs by habitat, stations
+nested in sites, and an AR(1) correlation between a station's consecutive years.
+It shows students will build this unprompted, so the supplement should teach it
+properly. Its parts are worth a slide each:
+
+- **Time appears twice.** It is numeric in the fixed effects (the trend), and a
+  factor inside `ar1()`. `glmmTMB` wants the factor's levels to be equally
+  spaced time steps, with any missing years kept as levels. Getting that wrong
+  is the most likely place for the model to break or quietly mean something
+  else.
+- **`+ 0`** drops the intercept inside the random term.
+- **The grouping after the bar is the thing measured repeatedly** (here, the
+  station), and the correlation runs between its years, not between stations.
+- **Compare with the naive model:** the trend estimate should barely move, and
+  its interval should widen.
+
+Rebuild it on course data rather than the student's. Anonymized here, since
+this file is public. `data/class_examples/bobwhite_counts.csv` is a close
+match: 100 Florida BBS routes counted between 1996 and 2019, a median of 15
+years per route, with `count`, `year` and `frac_built`. The analog is
+`count ~ year * frac_built + ar1(year_factor + 0 | route)`, with nbinom2. BBS
+also works for space: `data/BBS/FL_BBS.csv` carries each route's latitude and
+longitude, so one dataset can carry both halves of the supplement. `glmmTMB` is
+not in the course library yet (checked 2026-12-11), so it would be a new
+dependency, which Lecture 25 already names.
+
+`Deer_movement` has two-hour GPS fixes in sequence, which is temporal
+autocorrelation in its rawest form, but its README says the raw coordinates were
+removed, so it cannot serve as the spatial example.
+
+**Circular statistics.** Data where 0 and 360 degrees are the same point:
+movement headings and turn angles, slope aspect, wind direction, time of day,
+day of year. The opening hook is a single line of arithmetic: the ordinary mean
+of 350 and 10 degrees is 180, which points the wrong way. The fix (average the
+sines and cosines, then convert back) takes two lines of base R. Fits the course's
+spine better than it first looks: the von Mises distribution is the circular
+counterpart of the normal, so fitting one with `mle2()` is Lectures 12 and 15
+applied to a new distribution, and circular regression is the same likelihood
+machinery. The `circular` package does the rest.
+
+`Deer_movement` (`MD_dataset.RDS`) is the obvious dataset. Its README lists
+turn angles between successive steps in radians (`ta_`, with `cos_ta` already
+computed for the original paper's step-selection models), step start and end
+times, and a day, night or crepuscular label. Turn angles near zero mean
+straight-line travel, and their spread is a natural von Mises fit. Times of day
+give a second, more familiar circular variable from the same file. Scored Low
+for this semester because few final projects carry angular data, and Medium for
+a Biometry II, where it is a short module rather than a spine.
+
+Reading lists for both are still to draft, under the rules below (every DOI
+checked against Crossref).
 
 ## Anatomy of a supplement
 

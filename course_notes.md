@@ -53,17 +53,17 @@ time becomes troubleshooting rather than first attempts. The cost is more
 grading events and Canvas setup; the problem sets could be participation-graded
 or self-checked, with Assignment 1 unchanged.
 
-Keep two things: the go-around still has to produce Brian's dataset-hunting
+Keep two things: the go-around still has to produce my dataset-hunting
 list with lead time, and some guided work stays in class (Lecture 6's work
 pauses were the part that worked).
 
 ### Move the R supplement out of class
 
-Brian's proposal after teaching Lecture 10. Working through the book's R
+An idea from after teaching Lecture 10. Working through the book's R
 supplement (e.g., 3.6) in the room is the most substitutable part of the period:
 students can follow it alone, and the room goes quiet while everyone works at a
 different pace. Candidates for the recovered time, roughly in order of how well
-they use having Brian in the room:
+they use having me in the room:
 
 - the same shape-finding work on students' own datasets;
 - the at-home problem sets above, done in class with help available;
@@ -114,7 +114,9 @@ writing an R package, getting messy data into shape, reproducible pipelines.
 New requests: phylogenetics and genetics. Other candidates: visualization beyond
 the basics (palettes, `ggridges`, `ggbump`, `patchwork`, `gt`), visualizing model
 predictions, competition and other dynamic models, finding data and pulling it
-with APIs.
+with APIs. Added 2026-12-11: autocorrelation fixes, temporal and
+spatial, and circular statistics. Notes on both, with the hooks already in the
+course, are in `supplements/README.md`.
 
 ## Course materials
 
@@ -129,8 +131,8 @@ with APIs.
   name `Lecture_02_modelling_frameworks` is unchanged on purpose (renaming it
   breaks links).
 - [ ] **Swap Bolker's own data and examples in the slides.** Students meet them
-  in the reading, so reusing them in class repeats rather than reinforces (Brian,
-  2026-11-18). Known spots: Lecture 2's Sandin and Pacala (2005) opener; Lecture
+  in the reading, so reusing them in class repeats rather than reinforces
+  (2026-11-18). Known spots: Lecture 2's Sandin and Pacala (2005) opener; Lecture
   3's Duncan and Duncan (2000) seed predation data in "One dataset, three
   answers", "Likelihood and Bayes, drawn" and "Same data, same conclusion"
   (compute the new numbers at render time); Lecture 4's long and wide tables.
@@ -168,6 +170,16 @@ with APIs.
 
 - [ ] **Split Canvas submissions** for multi-part assignments, e.g. one for code
   and one for a Word document.
+- [ ] **Say plainly that the midterm and final are due at the assigned time**
+  (2026-12-11). The assignments can come in late with a penalty, but these
+  two cannot. The syllabus's "Late Work Policy" doesn't make that distinction
+  clearly: it gives the 5%-per-day penalty for "assignments", then lists the
+  Midterm and Final among "in-person assignments" that can't be made up. That
+  reads as being about the in-class parts, and leaves the written and take-home
+  parts looking like they fall under the late penalty. Add a sentence there, and
+  state the deadline and the no-late rule in `midterm/Midterm_<year>.md` and
+  `final/Final_Project.md` too, since those are what students read when the work
+  is due.
 
 ## Infrastructure
 
